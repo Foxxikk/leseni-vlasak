@@ -20,7 +20,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-black/5 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-extrabold text-ink">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white" aria-hidden="true">
             ◣
           </span>
           <span className="text-xl tracking-tight">{company.name}</span>

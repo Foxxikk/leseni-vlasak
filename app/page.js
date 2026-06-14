@@ -52,6 +52,8 @@ export default function Home() {
           <Img
             src={images.hero}
             alt="Lešení na stavbě"
+            priority
+            sizes="100vw"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
@@ -75,8 +77,8 @@ export default function Home() {
                   Nezávazná poptávka <span aria-hidden>→</span>
                 </Link>
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-brand">★★★★★</span>
-                  <span className="text-gray-200">{company.rating}/5 spokojenost</span>
+                  <span className="text-brand" aria-hidden="true">★★★★★</span>
+                  <span className="text-gray-100">{company.rating}/5 spokojenost</span>
                 </div>
               </div>
             </div>
@@ -144,7 +146,7 @@ export default function Home() {
                 <div className="text-sm text-gray-600">
                   Potřebujete poradit? Zavolejte nám:
                 </div>
-                <a href={company.phoneHref} className="font-bold text-brand">
+                <a href={company.phoneHref} className="font-bold text-brand-dark">
                   {company.phone}
                 </a>
               </div>
@@ -254,7 +256,7 @@ export default function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t) => (
               <div key={t.n} className="rounded-3xl border border-black/5 bg-cream p-6">
-                <div className="text-brand">★★★★★</div>
+                <div className="text-brand" aria-label="Hodnocení 5 z 5 hvězd">★★★★★</div>
                 <p className="mt-3 text-sm leading-relaxed text-gray-700">“{t.t}”</p>
                 <div className="mt-5 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/15 font-bold text-brand">
@@ -285,7 +287,7 @@ export default function Home() {
             </p>
             <a
               href={company.phoneHref}
-              className="mt-6 inline-flex items-center gap-2 font-bold text-brand"
+              className="mt-6 inline-flex items-center gap-2 font-bold text-brand-dark"
             >
               {company.phone}
             </a>

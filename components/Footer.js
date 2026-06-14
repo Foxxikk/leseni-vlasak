@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div>
             <div className="flex items-center gap-2 text-xl font-bold text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white" aria-hidden="true">
                 ◣
               </span>
               {company.name}

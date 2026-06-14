@@ -2,8 +2,22 @@
 
 import { useState } from "react";
 
-// Obrázek s elegantním fallbackem (gradient), pokud se nenačte.
-export default function Img({ src, alt = "", className = "" }) {
+// Vygeneruje responzivní srcset pro Unsplash URL (mobil stáhne menší obrázek).
+function buildSrcSet(src) {
+  if (!src || !/w=\d+/.test(src)) return undefined;
+  return [480, 768, 1080, 1366, 1600]
+    .map((w) => `${src.replace(/w=\d+/, "w=" + w)} ${w}w`)
+    .join(", ");
+}
+
+// Obrázek s responzivním srcsetem a elegantním fallbackem (gradient).
+export default function Img({
+  src,
+  alt = "",
+  className = "",
+  priority = false,
+  sizes = "(max-width: 768px) 100vw, 50vw",
+}) {
   const [ok, setOk] = useState(true);
   if (!ok) {
     return (
@@ -16,8 +30,12 @@ export default function Img({ src, alt = "", className = "" }) {
   return (
     <img
       src={src}
+      srcSet={buildSrcSet(src)}
+      sizes={sizes}
       alt={alt}
-      loading="lazy"
+      decoding="async"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       onError={() => setOk(false)}
       className={className}
     />

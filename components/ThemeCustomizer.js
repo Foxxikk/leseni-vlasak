@@ -134,7 +134,7 @@ export default function ThemeCustomizer() {
         aria-label="Nastavení vzhledu"
         className="fixed bottom-5 right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:bg-brand-dark"
       >
-        <span className="text-xl">{open ? "✕" : "🎨"}</span>
+        <span className="text-xl" aria-hidden="true">{open ? "✕" : "🎨"}</span>
       </button>
 
       {/* Panel */}
@@ -206,6 +206,7 @@ export default function ThemeCustomizer() {
             <select
               value={theme.font}
               onChange={(e) => update({ font: e.target.value })}
+              aria-label="Výběr písma"
               className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm"
             >
               {FONTS.map((f) => (
@@ -229,6 +230,7 @@ export default function ThemeCustomizer() {
               step="0.05"
               value={theme.scale}
               onChange={(e) => update({ scale: parseFloat(e.target.value) })}
+              aria-label="Velikost písma"
               className="w-full accent-current text-brand"
             />
           </div>
