@@ -4,9 +4,12 @@ import Footer from "@/components/Footer";
 import ThemeCustomizer from "@/components/ThemeCustomizer";
 import { company, images } from "@/lib/config";
 
-const heroSrcSet = [480, 768, 1080, 1366, 1600]
+const heroSrcSet = [320, 480, 640, 768, 1024, 1280, 1600]
   .map((w) => `${images.hero.replace(/w=\d+/, "w=" + w)} ${w}w`)
   .join(", ");
+
+const FONT_URL =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap";
 
 export const metadata = {
   title: {
@@ -49,10 +52,14 @@ export default function RootLayout({ children }) {
           imageSizes="100vw"
           fetchPriority="high"
         />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
-          rel="stylesheet"
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='${FONT_URL}';l.media='print';l.onload=function(){this.media='all'};document.head.appendChild(l);})();`,
+          }}
         />
+        <noscript>
+          <link href={FONT_URL} rel="stylesheet" />
+        </noscript>
       </head>
       <body className="flex min-h-screen flex-col font-sans">
         <script

@@ -117,8 +117,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Img src={images.about1} alt="Montér lešení" className="h-72 w-full rounded-2xl object-cover" />
-            <Img src={images.about2} alt="Tým na stavbě" className="mt-8 h-72 w-full rounded-2xl object-cover" />
+            <Img src={images.about1} alt="Montér lešení" sizes="(max-width: 1024px) 45vw, 23vw" className="h-72 w-full rounded-2xl object-cover" />
+            <Img src={images.about2} alt="Tým na stavbě" sizes="(max-width: 1024px) 45vw, 23vw" className="mt-8 h-72 w-full rounded-2xl object-cover" />
           </div>
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <Img src={images.service} alt="Lešení na fasádě" className="h-96 w-full rounded-3xl object-cover" />
+              <Img src={images.service} alt="Lešení na fasádě" sizes="(max-width: 1024px) 100vw, 50vw" className="h-96 w-full rounded-3xl object-cover" />
             </div>
           </div>
         </div>
@@ -201,7 +201,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <Img src={images.why} alt="Práce ve výškách" className="h-96 w-full rounded-3xl object-cover" />
+            <Img src={images.why} alt="Práce ve výškách" sizes="(max-width: 1024px) 100vw, 50vw" className="h-96 w-full rounded-3xl object-cover" />
           </div>
         </div>
       </section>
@@ -209,8 +209,8 @@ export default function Home() {
       {/* PÁS FOTEK */}
       <section className="mx-auto max-w-7xl px-3">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Img src={images.band1} alt="Lešení 1" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
-          <Img src={images.band2} alt="Lešení 2" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
+          <Img src={images.band1} alt="Lešení 1" sizes="(max-width: 640px) 100vw, 50vw" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
+          <Img src={images.band2} alt="Lešení 2" sizes="(max-width: 640px) 100vw, 50vw" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
         </div>
       </section>
 
@@ -240,7 +240,7 @@ export default function Home() {
               Všechny realizace <span aria-hidden>→</span>
             </Link>
           </div>
-          <Img src={images.project} alt="Realizace lešení" className="h-96 w-full rounded-3xl object-cover" />
+          <Img src={images.project} alt="Realizace lešení" sizes="(max-width: 1024px) 100vw, 50vw" className="h-96 w-full rounded-3xl object-cover" />
         </div>
       </section>
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 // Vygeneruje responzivní srcset pro Unsplash URL (mobil stáhne menší obrázek).
 function buildSrcSet(src) {
   if (!src || !/w=\d+/.test(src)) return undefined;
-  return [480, 768, 1080, 1366, 1600]
+  return [320, 480, 640, 768, 1024, 1280, 1600]
     .map((w) => `${src.replace(/w=\d+/, "w=" + w)} ${w}w`)
     .join(", ");
 }
