@@ -8,14 +8,15 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#F5A623",
-          dark: "#D98E0B",
+          DEFAULT: "#EC6A2C",
+          dark: "#CC551A",
         },
         navy: {
-          DEFAULT: "#0C2233",
-          light: "#16324c",
+          DEFAULT: "#15181E",
+          light: "#222831",
         },
-        ink: "#1F2937",
+        cream: "#F4F1EC",
+        ink: "#1A1A1A",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],

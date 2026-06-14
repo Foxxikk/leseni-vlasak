@@ -1,91 +1,83 @@
 import Link from "next/link";
 import Img from "@/components/Img";
-import SpinBadge from "@/components/SpinBadge";
+import Eyebrow from "@/components/Eyebrow";
+import Faq from "@/components/Faq";
 import { company, images } from "@/lib/config";
+import { posts } from "@/lib/posts";
 
-const stats = [
-  { n: "1200+", t: "Realizací", d: "Spolehlivě postavené lešení na stovkách staveb." },
-  { n: "80 000+", t: "m² lešení", d: "Dostatek materiálu i pro velké zakázky." },
-  { n: `${company.yearsExperience}+`, t: "Let zkušeností", d: "Roky praxe v oboru a spokojení zákazníci." },
-  { n: "24 h", t: "Reakce", d: "Na poptávku se ozveme nejpozději do 24 hodin." },
+const serviceList = [
+  "Pronájem fasádního lešení",
+  "Montáž a demontáž lešení",
+  "Stavební a pojízdné lešení",
+  "Doprava materiálu na stavbu",
 ];
 
-const services = [
+const steps = [
   {
-    no: "01",
-    title: "Pronájem lešení",
-    tag: "Fasádní i stavební",
-    desc: "Modulové fasádní a stavební lešení k pronájmu na míru vašemu projektu. Vždy revidované a kompletní.",
-    img: images.service1,
+    t: "Poptávka a zaměření",
+    d: "Ozvěte se nám – navrhneme vhodný typ lešení a připravíme cenovou nabídku.",
   },
   {
-    no: "02",
-    title: "Montáž a demontáž",
-    tag: "Rychle a bezpečně",
-    desc: "Postavíme i složíme lešení podle platných norem. O nic se nestaráte, vše zajistíme my.",
-    img: images.service2,
+    t: "Montáž lešení",
+    d: "Lešení dovezeme a bezpečně postavíme podle platných norem a vašeho harmonogramu.",
   },
   {
-    no: "03",
-    title: "Doprava a poradenství",
-    tag: "Servis od A do Z",
-    desc: "Dovezeme a odvezeme lešení přímo na stavbu a poradíme s vhodným řešením i rozsahem.",
-    img: images.service3,
+    t: "Demontáž a odvoz",
+    d: "Po dokončení prací lešení složíme, odvezeme a uklidíme po sobě.",
   },
+];
+
+const reasons = [
+  "Revidované a pojištěné lešení",
+  "Proškolení a zkušení montéři",
+  "Rychlá dostupnost v regionu",
+  "Férové a transparentní ceny",
+];
+
+const testimonials = [
+  { n: "Petr Novák", r: "Stavební firma", t: "Lešení dorazilo přesně na čas a montáž proběhla rychle. Spolupráci určitě doporučuji." },
+  { n: "Jana Dvořáková", r: "Rekonstrukce RD", t: "Profesionální přístup od poptávky až po odvoz. Vše bez starostí a za rozumnou cenu." },
+  { n: "Martin Kovář", r: "SVJ", t: "Potřebovali jsme lešení na celý bytový dům. Vše bezpečné a podle domluvy." },
+  { n: "Lucie Horáková", r: "Zateplení fasády", t: "Skvělá komunikace a férové jednání. Lešení bylo stabilní a kvalitní." },
+  { n: "Tomáš Beneš", r: "Stavebník", t: "Rychlá reakce na poptávku a perfektní servis. Příště se opět ozvu." },
+  { n: "Eva Marešová", r: "Nátěr fasády", t: "Domluva i realizace na jedničku. Oceňuji dochvilnost a čistou práci." },
 ];
 
 export default function Home() {
   return (
-    <div className="space-y-3 px-3 pb-3">
+    <div>
       {/* HERO */}
-      <section className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200">
-        <div className="grid items-stretch gap-6 p-6 md:grid-cols-2 md:p-10">
-          <div className="flex flex-col justify-center">
-            <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-              Moderní lešení
-              <br />
-              pro váš projekt
-            </h1>
-            <p className="mt-5 max-w-md text-gray-600">
-              Spojujeme spolehlivost, bezpečnost a rychlost. Pronájem, montáž a
-              demontáž lešení ve vašem regionu – za férové ceny.
-            </p>
-            <div className="mt-7">
-              <Link
-                href="/poptavka"
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-navy transition hover:bg-brand-dark"
-              >
-                Nezávazná poptávka <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            {/* Testimonial karta */}
-            <div className="mt-auto pt-8">
-              <div className="inline-block rounded-2xl bg-navy p-5 text-white">
-                <div className="text-sm text-gray-300">Hodnocení zákazníků</div>
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="text-2xl font-extrabold">{company.rating || "4.9"}/5</div>
+      <section className="px-3 pt-3">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl">
+          <Img
+            src={images.hero}
+            alt="Lešení na stavbě"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
+          <div className="relative px-6 py-20 sm:px-12 sm:py-28 lg:py-36">
+            <div className="max-w-2xl text-white">
+              <Eyebrow light>Pronájem &amp; montáž lešení</Eyebrow>
+              <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                Spolehlivé lešení
+                <br />
+                pro váš projekt
+              </h1>
+              <p className="mt-5 max-w-lg text-gray-200">
+                Pronájem, montáž a demontáž fasádního i stavebního lešení ve
+                vašem regionu. Rychle, bezpečně a za férové ceny.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
+                  href="/poptavka"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white transition hover:bg-brand-dark"
+                >
+                  Nezávazná poptávka <span aria-hidden>→</span>
+                </Link>
+                <div className="flex items-center gap-2 text-sm">
                   <span className="text-brand">★★★★★</span>
+                  <span className="text-gray-200">{company.rating}/5 spokojenost</span>
                 </div>
-                <div className="mt-1 text-xs text-gray-400">Spokojení zákazníci v regionu</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative h-72 overflow-hidden rounded-2xl sm:h-96 md:h-full">
-              <Img
-                src={images.hero}
-                alt="Montáž lešení na stavbě"
-                className="h-full w-full object-cover"
-              />
-              {/* Lokalita */}
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-navy shadow backdrop-blur">
-                <span className="text-brand-dark">◉</span> {company.region}
-              </div>
-              {/* Rotující odznak */}
-              <div className="absolute -bottom-4 -left-4 hidden sm:block">
-                <SpinBadge />
               </div>
             </div>
           </div>
@@ -93,140 +85,266 @@ export default function Home() {
       </section>
 
       {/* O NÁS + STATISTIKY */}
-      <section className="mx-auto max-w-7xl rounded-3xl bg-white p-6 md:p-12">
-        <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <div className="text-sm font-semibold uppercase tracking-wide text-brand-dark">
-              O nás
-            </div>
-            <p className="mt-4 text-sm text-gray-500">
-              Spolehlivý partner pro pronájem a montáž lešení.
+            <Eyebrow>Kdo jsme</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Profesionálové na lešení
+            </h2>
+            <p className="mt-4 max-w-md text-gray-600">
+              {company.name} je rodinná firma s více než {company.yearsExperience}{" "}
+              lety zkušeností. Postaráme se o lešení od poptávky přes montáž až po
+              demontáž a odvoz – vy se můžete soustředit na svou práci.
             </p>
+            <div className="mt-8 grid grid-cols-2 gap-6">
+              <div>
+                <div className="text-4xl font-extrabold text-brand">1200+</div>
+                <div className="mt-1 text-sm text-gray-500">Dokončených realizací</div>
+              </div>
+              <div>
+                <div className="text-4xl font-extrabold text-brand">{company.yearsExperience}+</div>
+                <div className="mt-1 text-sm text-gray-500">Let zkušeností v oboru</div>
+              </div>
+            </div>
+            <Link
+              href="/o-nas"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
+            >
+              Více o nás
+            </Link>
           </div>
-          <h2 className="text-2xl font-bold leading-snug text-navy sm:text-3xl">
-            Stavíme lešení s důrazem na bezpečnost, kvalitu a dodržení termínů –
-            ať jde o rodinný dům nebo bytový komplex.
-          </h2>
+          <div className="grid grid-cols-2 gap-4">
+            <Img src={images.about1} alt="Montér lešení" className="h-72 w-full rounded-2xl object-cover" />
+            <Img src={images.about2} alt="Tým na stavbě" className="mt-8 h-72 w-full rounded-2xl object-cover" />
+          </div>
         </div>
+      </section>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="relative overflow-hidden rounded-2xl">
-            <Img
-              src={images.about}
-              alt="Lešení na budově"
-              className="h-72 w-full object-cover md:h-full"
-            />
-            <div className="absolute bottom-4 left-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand text-center text-xs font-bold text-navy">
-              Realizace
+      {/* SLUŽBY – číslovaný seznam */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Eyebrow>Naše služby</Eyebrow>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Řešení na míru vašemu projektu
+              </h2>
+              <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
+                {serviceList.map((s, i) => (
+                  <div key={s} className="flex items-center gap-4 py-4">
+                    <span className="text-sm font-bold text-brand">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-lg font-semibold text-ink">{s}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl bg-cream p-5">
+                <div className="text-sm text-gray-600">
+                  Potřebujete poradit? Zavolejte nám:
+                </div>
+                <a href={company.phoneHref} className="font-bold text-brand">
+                  {company.phone}
+                </a>
+              </div>
+            </div>
+            <div className="relative">
+              <Img src={images.service} alt="Lešení na fasádě" className="h-96 w-full rounded-3xl object-cover" />
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map((s) => (
-              <div key={s.t} className="rounded-2xl bg-slate-50 p-5">
-                <div className="text-3xl font-extrabold text-navy">{s.n}</div>
-                <div className="mt-1 font-semibold text-navy">{s.t}</div>
-                <p className="mt-2 text-xs text-gray-500">{s.d}</p>
+      {/* KROKY */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <Eyebrow>Jak to probíhá</Eyebrow>
+        <h2 className="mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          Spolupráce krok za krokem
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <div key={s.t} className="rounded-3xl bg-white p-7">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white">
+                {i + 1}
+              </div>
+              <h3 className="mt-5 text-xl font-bold text-ink">{s.t}</h3>
+              <p className="mt-2 text-sm text-gray-600">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROČ MY */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Eyebrow>Proč si vybrat nás</Eyebrow>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                V čem jsme výjimeční
+              </h2>
+              <p className="mt-4 max-w-md text-gray-600">
+                Zakládáme si na bezpečnosti, kvalitě a dodržení termínů. Každou
+                zakázku řešíme individuálně a férově.
+              </p>
+              <ul className="mt-8 space-y-4">
+                {reasons.map((r) => (
+                  <li key={r} className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-sm text-white">
+                      ✓
+                    </span>
+                    <span className="font-medium text-ink">{r}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Img src={images.why} alt="Práce ve výškách" className="h-96 w-full rounded-3xl object-cover" />
+          </div>
+        </div>
+      </section>
+
+      {/* PÁS FOTEK */}
+      <section className="mx-auto max-w-7xl px-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Img src={images.band1} alt="Lešení 1" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
+          <Img src={images.band2} alt="Lešení 2" className="h-56 w-full rounded-3xl object-cover sm:h-72" />
+        </div>
+      </section>
+
+      {/* REALIZACE */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <Eyebrow>Naše realizace</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Stavby, na které jsme hrdí
+            </h2>
+            <p className="mt-4 max-w-md text-gray-600">
+              Od rodinných domů přes bytové domy až po novostavby – pro každý
+              projekt volíme řešení na míru.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Fasádní lešení", "Bytové domy", "Novostavby", "Rekonstrukce"].map((tag) => (
+                <span key={tag} className="rounded-full bg-white px-4 py-2 text-sm font-medium text-ink">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <Link
+              href="/realizace"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            >
+              Všechny realizace <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <Img src={images.project} alt="Realizace lešení" className="h-96 w-full rounded-3xl object-cover" />
+        </div>
+      </section>
+
+      {/* REFERENCE */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="text-center">
+            <Eyebrow>Reference</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Co říkají naši zákazníci
+            </h2>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <div key={t.n} className="rounded-3xl border border-black/5 bg-cream p-6">
+                <div className="text-brand">★★★★★</div>
+                <p className="mt-3 text-sm leading-relaxed text-gray-700">“{t.t}”</p>
+                <div className="mt-5 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/15 font-bold text-brand">
+                    {t.n.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-ink">{t.n}</div>
+                    <div className="text-xs text-gray-500">{t.r}</div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* VIDEO / EXPLORE */}
-      <section className="mx-auto max-w-7xl overflow-hidden rounded-3xl">
-        <div className="relative h-64 sm:h-80">
-          <Img
-            src={images.video}
-            alt="Náš tým na stavbě"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-2xl text-navy shadow-lg">
-              ▶
-            </span>
-          </div>
-          <div className="absolute bottom-4 right-4">
-            <Link
-              href="/realizace"
-              className="rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-navy backdrop-blur hover:bg-white"
+      {/* FAQ */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <Eyebrow>Časté dotazy</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Co potřebujete vědět
+            </h2>
+            <p className="mt-4 max-w-md text-gray-600">
+              Nenašli jste odpověď? Ozvěte se nám telefonicky nebo pošlete
+              nezávaznou poptávku.
+            </p>
+            <a
+              href={company.phoneHref}
+              className="mt-6 inline-flex items-center gap-2 font-bold text-brand"
             >
-              Prohlédnout realizace →
+              {company.phone}
+            </a>
+          </div>
+          <Faq />
+        </div>
+      </section>
+
+      {/* BLOG */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow>Blog</Eyebrow>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Rady a tipy ze světa lešení
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
+            >
+              Všechny články
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* SLUŽBY – tmavá sekce */}
-      <section className="mx-auto max-w-7xl rounded-3xl bg-navy p-6 text-white md:p-12">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <div className="text-sm font-semibold uppercase tracking-wide text-brand">
-              Naše služby
-            </div>
-            <p className="mt-4 text-gray-300">
-              Poskytujeme kompletní servis okolo lešení – od poradenství přes
-              pronájem a montáž až po demontáž a odvoz materiálu.
-            </p>
-          </div>
-          <Link
-            href="/sluzby"
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-navy hover:bg-brand-dark"
-          >
-            Více služeb <span aria-hidden>→</span>
-          </Link>
-        </div>
-
-        <div className="mt-10 divide-y divide-white/10">
-          {services.map((s) => (
-            <div
-              key={s.no}
-              className="grid items-center gap-6 py-8 md:grid-cols-[1fr_280px]"
-            >
-              <div>
-                <div className="text-sm text-gray-500">{s.no}</div>
-                <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{s.title}</h3>
-                <p className="mt-3 max-w-lg text-sm text-gray-400">{s.desc}</p>
-                <div className="mt-4 text-sm font-medium text-brand">{s.tag}</div>
-              </div>
-              <div className="relative overflow-hidden rounded-2xl">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {posts.slice(0, 2).map((p, i) => (
+              <Link
+                key={p.slug}
+                href={`/blog/${p.slug}`}
+                className="group overflow-hidden rounded-3xl border border-black/5 bg-cream"
+              >
                 <Img
-                  src={s.img}
-                  alt={s.title}
-                  className="h-44 w-full object-cover"
+                  src={i === 0 ? images.blog1 : images.blog2}
+                  alt={p.title}
+                  className="h-52 w-full object-cover"
                 />
-                <Link
-                  href="/sluzby"
-                  className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-center text-[10px] font-bold leading-tight text-navy"
-                >
-                  Více
-                </Link>
-              </div>
-            </div>
-          ))}
+                <div className="p-6">
+                  <div className="text-xs text-gray-500">
+                    {new Date(p.date).toLocaleDateString("cs-CZ")}
+                  </div>
+                  <h3 className="mt-2 text-lg font-bold text-ink group-hover:text-brand">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-600">{p.perex}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-7xl rounded-3xl bg-white p-8 text-center md:p-14">
-        <h2 className="text-3xl font-bold text-navy">Potřebujete lešení?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-gray-600">
-          Pošlete nezávaznou poptávku nebo si spočítejte orientační cenu. Ozveme
-          se vám obratem.
-        </p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/poptavka"
-            className="rounded-full bg-brand px-7 py-3.5 font-semibold text-navy hover:bg-brand-dark"
-          >
-            Odeslat poptávku
-          </Link>
-          <Link
-            href="/kalkulacka"
-            className="rounded-full border border-gray-300 px-7 py-3.5 font-semibold text-navy hover:bg-slate-50"
-          >
-            Spočítat cenu
-          </Link>
+      {/* CTA PRUH */}
+      <section className="px-3 pb-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 rounded-3xl bg-brand px-6 py-8 text-center text-white">
+          <span className="text-xl font-bold">Potřebujete lešení? Zavolejte nám:</span>
+          <a href={company.phoneHref} className="text-2xl font-extrabold underline-offset-4 hover:underline">
+            {company.phone}
+          </a>
         </div>
       </section>
     </div>
