@@ -8,15 +8,15 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#EC6A2C",
-          dark: "#CC551A",
+          DEFAULT: "rgb(var(--color-brand) / <alpha-value>)",
+          dark: "rgb(var(--color-brand-dark) / <alpha-value>)",
         },
         navy: {
-          DEFAULT: "#15181E",
-          light: "#222831",
+          DEFAULT: "rgb(var(--color-navy) / <alpha-value>)",
+          light: "rgb(var(--color-navy-light) / <alpha-value>)",
         },
-        cream: "#F4F1EC",
-        ink: "#1A1A1A",
+        cream: "rgb(var(--color-cream) / <alpha-value>)",
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
